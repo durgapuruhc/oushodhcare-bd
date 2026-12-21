@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OushodhCare BD — Patient Telepharmacy App for Android</title>
+  <meta name="description" content="Download OushodhCare BD for Android — Free live audio/video pharmacist consultation, digital prescriptions, and safe medication guidance across Bangladesh." />
+  <link rel="icon" type="image/png" href="app-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep-1: #063d33;
+      --bg-deep-2: #0d386e;
+      --emerald: #10b981;
+      --mint: #2dd4bf;
+      --gold: #fbbf24;
+      --surface: #ffffff;
+      --surface-alt: #f3f7f9;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --shadow-lg: 0 20px 45px -12px rgba(6, 61, 51, 0.18);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', 'Hind Siliguri', system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
+      background: var(--surface-alt);
+      line-height: 1.6;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(6, 54, 48, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 0.85rem 1.5rem;
+    }
+
+    .nav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    .brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+      display: block;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.76rem;
+      color: rgba(255, 255, 255, 0.78);
+      display: block;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .lang-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .lang-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .nav-dl-btn {
+      background: linear-gradient(135deg, var(--mint), var(--emerald));
+      color: #042f2e;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+      transition: transform 0.18s ease;
+    }
+
+    .nav-dl-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--bg-deep-1) 0%, #094854 48%, var(--bg-deep-2) 100%);
+      color: #ffffff;
+      padding: 4.2rem 1.5rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(45, 212, 191, 0.18) 0%, transparent 70%);
+      top: -140px;
+      right: -120px;
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.38rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #a7f3d0;
+      margin-bottom: 1.2rem;
+    }
+
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 8px var(--gold);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4vw, 3.15rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero h1 .accent {
+      color: var(--mint);
+    }
+
+    .hero-desc {
+      font-size: 1.08rem;
+      color: rgba(255, 255, 255, 0.86);
+      max-width: 580px;
+      margin-bottom: 1.9rem;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+      color: #022c22;
+      font-weight: 800;
+      font-size: 1.05rem;
+      padding: 0.95rem 1.7rem;
+      border-radius: 14px;
+      text-decoration: none;
+      box-shadow: 0 12px 28px rgba(16, 185, 129, 0.38);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(16, 185, 129, 0.48);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.96rem;
+      padding: 0.92rem 1.35rem;
+      border-radius: 14px;
+      text-decoration: none;
+      transition: background 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .meta-strip span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    /* Hero Card (App Icon + QR) */
+    .download-card {
+      background: rgba(255, 255, 255, 0.97);
+      color: var(--text-main);
+      border-radius: 24px;
+      padding: 1.9rem;
+      box-shadow: 0 25px 55px rgba(0, 0, 0, 0.32);
+      text-align: center;
+    }
+
+    .card-app-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      text-align: left;
+      padding-bottom: 1.2rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.25rem;
+    }
+
+    .card-app-header img {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(6, 61, 51, 0.22);
+    }
+
+    .card-app-header h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .verified-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #047857;
+      background: #d1fae5;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      margin-top: 0.25rem;
+    }
+
+    .qr-box {
+      background: #f8fafc;
+      border: 2px dashed #cbd5e1;
+      border-radius: 16px;
+      padding: 1.1rem;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    #qrcode {
+      width: 168px;
+      height: 168px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      padding: 8px;
+      border-radius: 10px;
+    }
+
+    #qrcode img, #qrcode canvas, #qrcode svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .qr-caption {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 0.55rem;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      background: #f1f5f9;
+      padding: 0.75rem;
+      border-radius: 12px;
+      font-size: 0.78rem;
+    }
+
+    .spec-item strong {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--text-main);
+    }
+
+    /* Sections */
+    .section {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 4.2rem 1.5rem;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 2.8rem;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #047857;
+      background: #d1fae5;
+      padding: 0.28rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 0.7rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      font-weight: 800;
+      margin-bottom: 0.65rem;
+      letter-spacing: -0.01em;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* Feature Cards */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #d1fae5, #ccfbf1);
+      color: #065f46;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .feature-card h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-card p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+    }
+
+    /* Clinical Spotlight */
+    .spotlight {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 2.5rem;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 2.5rem;
+      align-items: center;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .spotlight img {
+      width: 100%;
+      max-height: 320px;
+      object-fit: cover;
+      border-radius: 18px;
+    }
+
+    .spotlight h3 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 0.85rem;
+    }
+
+    .spotlight p {
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .check-list {
+      list-style: none;
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .check-badge {
+      color: #059669;
+      font-weight: 800;
+    }
+
+    /* 3-Step Install Guide */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      position: relative;
+    }
+
+    .step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--bg-deep-1), var(--bg-deep-2));
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .step-card h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+    }
+
+    .step-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Verification & Footer */
+    .security-banner {
+      background: linear-gradient(135deg, #064e3b, #0f3d7a);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 2.2rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .security-banner h3 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 0.35rem;
+    }
+
+    .security-banner p {
+      color: rgba(255, 255, 255, 0.84);
+      font-size: 0.92rem;
+      max-width: 640px;
+    }
+
+    .sha-pill {
+      display: inline-block;
+      margin-top: 0.55rem;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.75rem;
+      background: rgba(0, 0, 0, 0.28);
+      padding: 0.32rem 0.65rem;
+      border-radius: 8px;
+      color: #a7f3d0;
+      word-break: break-all;
+    }
+
+    footer {
+      background: #071927;
+      color: rgba(255, 255, 255, 0.72);
+      padding: 2.4rem 1.5rem;
+      text-align: center;
+      font-size: 0.88rem;
+    }
+
+    footer strong {
+      color: #ffffff;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid,
+      .spotlight {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding: 3rem 1.25rem 3.5rem;
+      }
+      .nav-dl-btn {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="brand">
+        <img src="app-icon.png" alt="OushodhCare BD App Icon" />
+        <div>
+          <span class="brand-title">OushodhCare BD</span>
+          <span class="brand-sub" data-en="Patient Telepharmacy App" data-bn="রোগীদের টেলিফার্মেসি অ্যাপ">Patient Telepharmacy App</span>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <button class="lang-btn" id="langToggle" type="button" onclick="toggleLanguage()">বাংলা</button>
+        <a href="#download" class="nav-dl-btn download-link" data-en="Download APK" data-bn="ডাউনলোড APK">Download APK</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="download">
+    <div class="hero-grid">
+      <div>
+        <div class="pill-badge">
+          <span class="pill-dot"></span>
+          <span data-en="Official Android Patient App • 100% Free" data-bn="অফিসিয়াল অ্যান্ড্রয়েড পেশেন্ট অ্যাপ • ১০০% ফ্রি">Official Android Patient App • 100% Free</span>
+        </div>
+        <h1>
+          <span data-en="Talk to a Registered Pharmacist Anytime with " data-bn="যেকোনো সময় রেজিস্টার্ড ফার্মাসিস্টের পরামর্শ নিন ">Talk to a Registered Pharmacist Anytime with </span>
+          <span class="accent">OushodhCare BD</span>
+        </h1>
+        <p class="hero-desc"
+           data-en="Get safe medication counseling, live audio & video pharmacist consultations, digital prescription guidance, and lab-informed dose reviews right from your Android phone."
+           data-bn="আপনার অ্যান্ড্রয়েড ফোন থেকেই লাইভ অডিও ও ভিডিও কলে ফার্মাসিস্টের পরামর্শ, ডিজিটাল প্রেসক্রিপশন গাইডলাইন এবং সঠিক মাত্রায় ওষুধ সেবনের নির্ভরযোগ্য সহায়তা পান।">
+          Get safe medication counseling, live audio &amp; video pharmacist consultations, digital prescription guidance, and lab-informed dose reviews right from your Android phone.
+        </p>
+
+        <div class="cta-group">
+          <a id="primaryDownloadBtn" href="./OushodhCare-BD-Patient.apk" download class="btn-primary download-link">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span data-en="Download Patient APK (Android)" data-bn="পেশেন্ট APK ডাউনলোড করুন (Android)">Download Patient APK (Android)</span>
+          </a>
+          <a href="#install-guide" class="btn-secondary">
+            <span data-en="How to Install" data-bn="ইনস্টল করার নিয়ম">How to Install</span>
+          </a>
+        </div>
+
+        <div class="meta-strip">
+          <span>✓ <strong data-en="Version:" data-bn="ভার্সন:">Version:</strong> 1.0.0</span>
+          <span>✓ <strong data-en="Size:" data-bn="সাইজ:">Size:</strong> 95.1 MB</span>
+          <span>✓ <strong data-en="Requires:" data-bn="প্রয়োজন:">Requires:</strong> Android 7.0+</span>
+        </div>
+      </div>
+
+      <!-- Right QR & App Summary Card -->
+      <div class="download-card">
+        <div class="card-app-header">
+          <img src="app-icon.png" alt="OushodhCare BD Icon" />
+          <div>
+            <h2>OushodhCare BD</h2>
+            <div style="font-size: 0.83rem; color: var(--text-muted);" data-en="Patient Mobile App (Android)" data-bn="পেশেন্ট মোবাইল অ্যাপ (অ্যান্ড্রয়েড)">Patient Mobile App (Android)</div>
+            <span class="verified-tag" data-en="✓ Play Protect & v2/v3 Signed" data-bn="✓ ভেরিফায়েড ও সুরক্ষিত APK">✓ Play Protect &amp; v2/v3 Signed</span>
+          </div>
+        </div>
+
+        <div class="qr-box">
+          <div id="qrcode" aria-label="QR Code to download OushodhCare BD Patient APK"></div>
+          <div class="qr-caption" data-en="Scan with phone camera to download" data-bn="ফোনের ক্যামেরা দিয়ে স্ক্যান করে ডাউনলোড করুন">Scan with phone camera to download</div>
+        </div>
+
+        <div class="spec-grid">
+          <div class="spec-item">
+            <strong>Free</strong>
+            <span data-en="Cost" data-bn="মূল্য">Cost</span>
+          </div>
+          <div class="spec-item">
+            <strong>APK</strong>
+            <span data-en="Universal" data-bn="ইউনিভার্সাল">Universal</span>
+          </div>
+          <div class="spec-item">
+            <strong>BD</strong>
+            <span data-en="EN / বাংলা" data-bn="বাংলা / EN">EN / বাংলা</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Patient Features -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-tag" data-en="Patient Features" data-bn="রোগীদের সুবিধাসমূহ">Patient Features</span>
+      <h2 data-en="Designed for Safer Medication Care in Bangladesh" data-bn="বাংলাদেশের রোগীদের নিরাপদ ওষুধ সেবার জন্য তৈরি">Designed for Safer Medication Care in Bangladesh</h2>
+      <p data-en="OushodhCare BD connects patients directly with qualified pharmacy care to prevent medication errors, antibiotic misuse, and drug interactions."
+         data-bn="ওষুধের ভুল ব্যবহার, অ্যান্টিবায়োটিকের অপব্যবহার এবং ওষুধের পার্শ্বপ্রতিক্রিয়া রোধে রোগীদের সরাসরি ফার্মাসিস্টের সাথে যুক্ত করে ঔষধ কেয়ার বিডি।">
+        OushodhCare BD connects patients directly with qualified pharmacy care to prevent medication errors, antibiotic misuse, and drug interactions.
+      </p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">📹</div>
+        <h3 data-en="Live Video & Audio Call" data-bn="লাইভ ভিডিও ও অডিও কল">Live Video &amp; Audio Call</h3>
+        <p data-en="Consult directly with a pharmacist via clear WebRTC audio or video call from home without waiting in long queues."
+           data-bn="ঘরে বসেই সরাসরি অডিও বা ভিডিও কলের মাধ্যমে রেজিস্টার্ড ফার্মাসিস্টের সাথে কথা বলুন ও পরামর্শ নিন।">
+          Consult directly with a pharmacist via clear WebRTC audio or video call from home without waiting in long queues.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📋</div>
+        <h3 data-en="Digital Prescription Guidance" data-bn="ডিজিটাল প্রেসক্রিপশন গাইডলাইন">Digital Prescription Guidance</h3>
+        <p data-en="Receive clear instructions on when and how to take each medicine, food-drug precautions, and missed-dose advice."
+           data-bn="কোন ওষুধ কখন ও কীভাবে খাবেন, খাবারের আগে না পরে এবং ডোজ মিস হলে কী করবেন তার স্পষ্ট নির্দেশনা পান।">
+          Receive clear instructions on when and how to take each medicine, food-drug precautions, and missed-dose advice.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🧪</div>
+        <h3 data-en="Lab-Guided Medication Review" data-bn="ল্যাব রিপোর্ট ও ওষুধের সমন্বয়">Lab-Guided Medication Review</h3>
+        <p data-en="Upload prescriptions or diagnostic test results to understand antimicrobial stewardship and organ-safe dosing."
+           data-bn="প্রেসক্রিপশন বা ল্যাব টেস্ট রিপোর্ট শেয়ার করে কিডনি, লিভার ও অ্যান্টিবায়োটিকের নিরাপদ মাত্রা সম্পর্কে নিশ্চিত হোন।">
+          Upload prescriptions or diagnostic test results to understand antimicrobial stewardship and organ-safe dosing.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🛡️</div>
+        <h3 data-en="Side-Effect & Interaction Check" data-bn="পার্শ্বপ্রতিক্রিয়া ও ইন্টারঅ্যাকশন যাচাই">Side-Effect &amp; Interaction Check</h3>
+        <p data-en="Taking multiple medicines for diabetes, blood pressure, or infection? Check for harmful drug-drug interactions safely."
+           data-bn="ডায়াবেটিস, প্রেশার বা অন্যান্য রোগের একাধিক ওষুধ একসাথে খাচ্ছেন? ক্ষতিকর ড্রাগ ইন্টারঅ্যাকশন থেকে নিরাপদ থাকুন।">
+          Taking multiple medicines for diabetes, blood pressure, or infection? Check for harmful drug-drug interactions safely.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clinical Mission Spotlight -->
+  <section class="section" style="padding-top: 0;">
+    <div class="spotlight">
+      <img src="pharmacist.jpg" alt="Clinical Pharmacist Consultation" />
+      <div>
+        <span class="section-tag" data-en="Clinical Pharmacy Initiative" data-bn="ক্লিনিক্যাল ফার্মেসি উদ্যোগ">Clinical Pharmacy Initiative</span>
+        <h3 data-en="Bridging Laboratory Diagnostics & Patient-Centered Pharmacy" data-bn="ল্যাবরেটরি ডায়াগনস্টিকস ও ক্লিনিক্যাল ফার্মেসি সেবার সেতুবন্ধন">Bridging Laboratory Diagnostics &amp; Patient-Centered Pharmacy</h3>
+        <p data-en="Developed by Md Shafijul Islam (B.Pharm; 14+ years clinical laboratory diagnostics experience & 5+ years volunteer pharmacist practice), OushodhCare BD empowers patients with accessible, evidence-based pharmaceutical care."
+           data-bn="মোঃ শফিজুল ইসলাম (বি.ফার্ম; ১৪+ বছরের ক্লিনিক্যাল ল্যাবরেটরি অভিজ্ঞতা ও ৫+ বছরের ভলান্টিয়ার ফার্মাসিস্ট সেবা) কর্তৃক নির্মিত এই প্ল্যাটফর্মটি দেশের সাধারণ মানুষের কাছে বিজ্ঞানসম্মত ফার্মেসি সেবা পৌঁছে দিতে কাজ করছে।">
+          Developed by Md Shafijul Islam (B.Pharm; 14+ years clinical laboratory diagnostics experience &amp; 5+ years volunteer pharmacist practice), OushodhCare BD empowers patients with accessible, evidence-based pharmaceutical care.
+        </p>
+        <ul class="check-list">
+          <li><span class="check-badge">✓</span> <span data-en="Promotes rational antibiotic use & antimicrobial stewardship" data-bn="অ্যান্টিবায়োটিকের যৌক্তিক ব্যবহার ও সচেতনতা বৃদ্ধি">Promotes rational antibiotic use &amp; antimicrobial stewardship</span></li>
+          <li><span class="check-badge">✓</span> <span data-en="Supports chronic disease medication adherence (CVD, Diabetes)" data-bn="দীর্ঘমেয়াদী রোগের (হৃদরোগ, ডায়াবেটিস) নিয়মিত ওষুধ সেবনে সহায়তা">Supports chronic disease medication adherence (CVD, Diabetes)</span></li>
+          <li><span class="check-badge">✓</span> <span data-en="Free patient access on Android smartphones across urban & rural Bangladesh" data-bn="শহর ও গ্রামের সব অ্যান্ড্রয়েড ব্যবহারকারীর জন্য সম্পূর্ণ বিনামূল্যে সেবা">Free patient access on Android smartphones across urban &amp; rural Bangladesh</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-Step Installation Guide -->
+  <section class="section" id="install-guide" style="padding-top: 0;">
+    <div class="section-header">
+      <span class="section-tag" data-en="Quick Setup" data-bn="সহজ ইনস্টলেশন">Quick Setup</span>
+      <h2 data-en="How to Install on Your Android Phone" data-bn="অ্যান্ড্রয়েড ফোনে কীভাবে ইনস্টল করবেন">How to Install on Your Android Phone</h2>
+      <p data-en="Follow these 3 simple steps to install the official OushodhCare BD Patient APK in under a minute."
+         data-bn="মাত্র ১ মিনিটে আপনার ফোনে অফিসিয়াল ঔষধ কেয়ার বিডি পেশেন্ট অ্যাপ ইনস্টল করতে নিচের ৩টি ধাপ অনুসরণ করুন।">
+        Follow these 3 simple steps to install the official OushodhCare BD Patient APK in under a minute.
+      </p>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h3 data-en="Download the APK File" data-bn="APK ফাইলটি ডাউনলোড করুন">Download the APK File</h3>
+        <p data-en="Tap the 'Download Patient APK' button above (or scan the QR code) to save OushodhCare-BD-Patient.apk to your phone."
+           data-bn="উপরের 'Download Patient APK' বাটনে ট্যাপ করুন অথবা QR কোড স্ক্যান করে ফাইলটি ফোনে ডাউনলোড করুন।">
+          Tap the 'Download Patient APK' button above (or scan the QR code) to save OushodhCare-BD-Patient.apk to your phone.
+        </p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h3 data-en="Tap Open & Allow Install" data-bn="ফাইলটি ওপেন ও Allow করুন">Tap Open &amp; Allow Install</h3>
+        <p data-en="Open the downloaded file from your browser notifications. If Android asks, toggle 'Allow from this source' once."
+           data-bn="ডাউনলোড শেষ হলে ফাইলটিতে ট্যাপ করুন। ব্রাউজার অনুমতি চাইলে 'Allow from this source' অন করে Install চাপুন।">
+          Open the downloaded file from your browser notifications. If Android asks, toggle 'Allow from this source' once.
+        </p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h3 data-en="Open OushodhCare BD" data-bn="অ্যাপ খুলে পরামর্শ নিন">Open OushodhCare BD</h3>
+        <p data-en="Launch OushodhCare BD from your home screen, sign in, and start your pharmacist consultation!"
+           data-bn="আপনার হোম স্ক্রিন থেকে OushodhCare BD ওপেন করুন, সাইন-ইন করুন এবং ফার্মাসিস্টের পরামর্শ নিন!">
+          Launch OushodhCare BD from your home screen, sign in, and start your pharmacist consultation!
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Official Security & Signature Banner -->
+  <section class="section" style="padding-top: 0;">
+    <div class="security-banner">
+      <div>
+        <h3 data-en="Official Cryptographically Signed Patient Release" data-bn="অফিসিয়াল ডিজিটালি স্বাক্ষরিত ও ভেরিফায়েড রিলিজ">Official Cryptographically Signed Patient Release</h3>
+        <p data-en="Every official OushodhCare BD Patient APK is signed with Android APK Signature Scheme v2 & v3 to guarantee authenticity and protect patient data."
+           data-bn="রোগীদের তথ্যের নিরাপত্তা নিশ্চিত করতে প্রতিটি অফিসিয়াল APK অ্যান্ড্রয়েড v2 ও v3 ডিজিটাল সিগনেচার দ্বারা সুরক্ষিত।">
+          Every official OushodhCare BD Patient APK is signed with Android APK Signature Scheme v2 &amp; v3 to guarantee authenticity and protect patient data.
+        </p>
+        <span class="sha-pill">Package: com.Shafijul.pharmacyconsult • SHA-256: 18:69:BA:96:12:75:A1:2B:E1:9C:54:0C:A6:73:CC:C5:64:D5:55:1A:7A:4B:B1:AB:3A:94:1B:F6:8F:AE:98:47</span>
+      </div>
+      <a href="./OushodhCare-BD-Patient.apk" download class="btn-primary download-link">
+        <span data-en="Download APK Now" data-bn="এখনই ডাউনলোড করুন">Download APK Now</span>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>OushodhCare BD (ঔষধ কেয়ার বিডি)</strong> — Patient Telepharmacy &amp; Clinical Medication Care</p>
+    <p style="margin-top: 0.35rem;">Created by <strong>Md Shafijul Islam, B.Pharm</strong> • All Rights Reserved &copy; 2026–2027</p>
+  </footer>
+
+  <!-- Lightweight QR Code Generator (CDN with clean fallback) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  <script>
+    // =========================================================================
+    // CONFIGURATION:
+    // By default, this points to OushodhCare-BD-Patient.apk in the same folder,
+    // OR paste your GitHub Releases / Uptodown direct APK URL below once hosted!
+    // Example: "https://github.com/YOUR_USERNAME/oushodhcare-bd/releases/download/v1.0/OushodhCare-BD-Patient.apk"
+    // =========================================================================
+    function resolveApkUrl() {
+      const host = window.location.hostname;
+      if (host.endsWith(".github.io")) {
+        const user = host.replace(".github.io", "");
+        const repo = window.location.pathname.split("/").filter(Boolean)[0] || "oushodhcare-bd";
+        return "https://github.com/" + user + "/" + repo + "/releases/download/v1.0/OushodhCare-BD-Patient.apk";
+      }
+      return "./OushodhCare-BD-Patient.apk";
+    }
+    const APK_DOWNLOAD_URL = resolveApkUrl();
+
+    // Apply configured download URL to all download buttons
+    document.querySelectorAll(".download-link").forEach((el) => {
+      if (el.getAttribute("href") !== "#download") {
+        el.setAttribute("href", APK_DOWNLOAD_URL);
+      }
+    });
+
+    // Build absolute URL for QR code scanning
+    function getQrTargetUrl() {
+      if (/^https?:\/\//i.test(APK_DOWNLOAD_URL)) {
+        return APK_DOWNLOAD_URL;
+      }
+      if (window.location.protocol.startsWith("http")) {
+        return new URL(APK_DOWNLOAD_URL, window.location.href).href;
+      }
+      return "https://github.com/oushodhcare-bd";
+    }
+
+    function renderQrCode() {
+      const container = document.getElementById("qrcode");
+      const targetUrl = getQrTargetUrl();
+      if (typeof qrcode === "function") {
+        const qr = qrcode(0, "M");
+        qr.addData(targetUrl);
+        qr.make();
+        container.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+      } else {
+        container.innerHTML = '<div style="font-size:0.78rem;color:#475569;padding:1rem;">QR code activates automatically when connected to the internet.</div>';
+      }
+    }
+
+    // Bilingual Toggle (English <-> বাংলা)
+    let currentLang = "en";
+    function toggleLanguage() {
+      currentLang = currentLang === "en" ? "bn" : "en";
+      document.documentElement.lang = currentLang;
+      document.getElementById("langToggle").textContent = currentLang === "en" ? "বাংলা" : "English";
+      document.querySelectorAll("[data-en]").forEach((el) => {
+        el.textContent = el.getAttribute("data-" + currentLang);
+      });
+    }
+
+    renderQrCode();
+  </script>
+</body>
+</html>
